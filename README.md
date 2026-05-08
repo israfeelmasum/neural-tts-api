@@ -1,12 +1,14 @@
-# 🎤 Edge TTS API
+# 🎤 Neural TTS API
 
-> **Production-ready Text-to-Speech microservice** powered by Microsoft Edge TTS — supports 100+ voices, English, Bengali, SSML emotion control, and ships with a beautiful web UI.
+> **Production-ready multilingual AI Text-to-Speech API** powered by Microsoft Edge Neural Voices, FastAPI, and Docker — supports 100+ neural voices, English, Bengali, SSML emotion control, and ships with a beautiful web UI.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-green?logo=fastapi)
 ![Docker](https://img.shields.io/badge/Docker-ready-blue?logo=docker)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![edge-tts](https://img.shields.io/badge/edge--tts-6.1.9+-purple)
+![Voices](https://img.shields.io/badge/voices-100%2B-orange)
+![Multilingual](https://img.shields.io/badge/multilingual-EN%20%7C%20BN%20%7C%20HI%20%7C%20AR-blueviolet)
 
 ---
 
@@ -41,8 +43,8 @@
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/your-username/edge-tts-api.git
-cd edge-tts-api
+git clone https://github.com/israfeelmasum/neural-tts-api.git
+cd neural-tts-api
 
 # 2. Generate a secret key and create .env
 cp .env.example .env
@@ -57,8 +59,8 @@ docker compose up -d
 ### Option 2 — Local Python
 
 ```bash
-git clone https://github.com/your-username/edge-tts-api.git
-cd edge-tts-api
+git clone https://github.com/israfeelmasum/neural-tts-api.git
+cd neural-tts-api
 
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
@@ -228,14 +230,14 @@ Search all voices: `GET /voices?q=bn` — returns all Bengali voices.
 
 ```bash
 # Build image
-docker build -t edge-tts-api .
+docker build -t neural-tts-api .
 
 # Run
 docker run -d \
   -p 8000:8000 \
   -e API_SECRET=your-secret-key \
   --name tts-api \
-  edge-tts-api
+  neural-tts-api
 
 # With docker compose
 docker compose up -d
@@ -250,7 +252,7 @@ See the commented section in `docker-compose.yml` for Traefik integration with a
 ## 📁 Project Structure
 
 ```
-edge-tts-api/
+neural-tts-api/
 ├── main.py              # FastAPI application
 ├── requirements.txt     # Python dependencies
 ├── Dockerfile           # Container definition

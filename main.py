@@ -19,8 +19,8 @@ import edge_tts
 API_SECRET = os.getenv("API_SECRET", secrets.token_urlsafe(32))
 
 app = FastAPI(
-    title="Edge TTS API",
-    description="Text-to-Speech API powered by Microsoft Edge TTS with API key auth",
+    title="Neural TTS API",
+    description="Production-ready multilingual AI Text-to-Speech API powered by Microsoft Edge Neural Voices, FastAPI, and Docker.",
     version="1.0.0",
 )
 
