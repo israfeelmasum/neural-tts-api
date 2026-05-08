@@ -1,0 +1,42 @@
+services:
+  tts-api:
+    container_name: tts-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tts-api:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - API_SECRET=${API_SECRET}
+      - HOST=0.0.0.0
+      - PORT=8000
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # ── Optional: Traefik reverse proxy (remove if not needed) ──────────────────
+  # Uncomment and configure if you use Traefik for TLS termination.
+  #
+  # traefik:
+  #   image: traefik:v3.0
+  #   command:
+  #     - "--providers.docker=true"
+  #     - "--entrypoints.web.address=:80"
+  #     - "--entrypoints.websecure.address=:443"
+  #     - "--certificatesresolvers.le.acme.tlschallenge=true"
+  #     - "--certificatesresolvers.le.acme.email=your@email.com"
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #     - ./traefik/acme.json:/acme.json

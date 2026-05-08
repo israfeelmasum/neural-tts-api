@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="390" y="70" font-family="Segoe UI, sans-serif" font-size="36" font-weight="700" fill="white">🎤 Edge TTS Tester</text>
+  <text x="390" y="100" font-family="Segoe UI, sans-serif" font-size="16" fill="rgba(255,255,255,0.8)">Text-to-Speech API with English &amp; Bengali support</text>
+
+  <!-- API Key Card -->
+  <rect x="370" y="120" width="540" height="180" rx="16" fill="rgba(15,15,30,0.85)"/>
+  <text x="400" y="158" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="white">🔐 API Key</text>
+  <!-- Connected badge -->
+  <rect x="820" y="138" width="120" height="28" rx="14" fill="rgba(0,200,100,0.15)" stroke="#00c864" stroke-width="1"/>
+  <text x="855" y="157" font-family="Segoe UI, sans-serif" font-size="13" fill="#00c864">● Connected</text>
+  <!-- Backend URL field -->
+  <text x="400" y="190" font-family="Segoe UI, sans-serif" font-size="12" fill="#aaa">Backend URL</text>
+  <rect x="400" y="198" width="220" height="36" rx="8" fill="#1e1e3a" stroke="#7c6fff" stroke-width="1"/>
+  <text x="415" y="221" font-family="Segoe UI, sans-serif" font-size="13" fill="white">https://your-api.example.com</text>
+  <!-- API Key field -->
+  <text x="640" y="190" font-family="Segoe UI, sans-serif" font-size="12" fill="#aaa">API Secret Key</text>
+  <rect x="640" y="198" width="220" height="36" rx="8" fill="#1e1e3a" stroke="#333" stroke-width="1"/>
+  <text x="655" y="221" font-family="Segoe UI, sans-serif" font-size="13" fill="#555">••••••••••••••••••••</text>
+  <!-- Button -->
+  <rect x="400" y="248" width="150" height="36" rx="8" fill="url(#bg)"/>
+  <text x="457" y="271" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600" fill="white">Test Connection</text>
+
+  <!-- TTS Card -->
+  <rect x="370" y="320" width="540" height="360" rx="16" fill="rgba(15,15,30,0.85)"/>
+  <text x="400" y="358" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="white">🎙️ Text to Speech</text>
+  <text x="400" y="385" font-family="Segoe UI, sans-serif" font-size="11" fill="#888" letter-spacing="1">VOICE SELECTION</text>
+
+  <!-- Voice items -->
+  <rect x="400" y="395" width="240" height="52" rx="8" fill="#1e1e3a" stroke="#7c6fff" stroke-width="1"/>
+  <text x="418" y="416" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e0e0ff">en-US-JennyNeural</text>
+  <text x="418" y="434" font-family="Segoe UI, sans-serif" font-size="11" fill="#888">en-US • Female</text>
+
+  <rect x="652" y="395" width="240" height="52" rx="8" fill="#1e1e3a" stroke="#333" stroke-width="1"/>
+  <text x="670" y="416" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e0e0ff">bn-BD-NabanitaNeural</text>
+  <text x="670" y="434" font-family="Segoe UI, sans-serif" font-size="11" fill="#888">bn-BD • Female</text>
+
+  <rect x="400" y="455" width="240" height="52" rx="8" fill="#1e1e3a" stroke="#333" stroke-width="1"/>
+  <text x="418" y="476" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e0e0ff">en-US-GuyNeural</text>
+  <text x="418" y="494" font-family="Segoe UI, sans-serif" font-size="11" fill="#888">en-US • Male</text>
+
+  <rect x="652" y="455" width="240" height="52" rx="8" fill="#1e1e3a" stroke="#333" stroke-width="1"/>
+  <text x="670" y="476" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e0e0ff">bn-BD-PradeepNeural</text>
+  <text x="670" y="494" font-family="Segoe UI, sans-serif" font-size="11" fill="#888">bn-BD • Male</text>
+
+  <!-- Text area -->
+  <rect x="400" y="522" width="492" height="60" rx="8" fill="#1e1e3a" stroke="#333" stroke-width="1"/>
+  <text x="416" y="545" font-family="Segoe UI, sans-serif" font-size="13" fill="#aaa">Hello! This is a test of the Edge TTS API.</text>
+  <text x="416" y="565" font-family="Segoe UI, sans-serif" font-size="13" fill="#aaa">হ্যালো! এটি একটি ভয়েস টেস্ট।</text>
+
+  <!-- Generate button -->
+  <rect x="400" y="598" width="180" height="38" rx="8" fill="url(#bg)"/>
+  <text x="453" y="622" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600" fill="white">▶ Generate Speech</text>
+</svg>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edge TTS Tester</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:24px 16px;color:#fff}
+    .container{max-width:860px;margin:0 auto}
+    h1{font-size:2rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+    .subtitle{opacity:.8;margin-bottom:28px;font-size:.95rem}
+    .card{background:rgba(15,15,30,.85);border-radius:16px;padding:24px;margin-bottom:20px;backdrop-filter:blur(10px)}
+    .card-title{font-size:1rem;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    label{display:block;font-size:.8rem;color:#aaa;margin-bottom:4px;margin-top:12px}
+    input,select,textarea{width:100%;padding:10px 14px;background:#1e1e3a;border:1px solid #333;border-radius:8px;color:#fff;font-size:.9rem;outline:none;transition:border .2s}
+    input:focus,select:focus,textarea:focus{border-color:#7c6fff}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    button{padding:10px 22px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;transition:.2s}
+    .btn-primary{background:linear-gradient(135deg,#7c6fff,#a855f7);color:#fff}
+    .btn-primary:hover{opacity:.85}
+    .btn-secondary{background:#1e1e3a;color:#aaa;border:1px solid #333}
+    .status{padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:600;float:right}
+    .connected{background:rgba(0,200,100,.15);color:#00c864;border:1px solid #00c864}
+    .disconnected{background:rgba(255,80,80,.15);color:#ff5050;border:1px solid #ff5050}
+    .range-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .range-label{display:flex;justify-content:space-between;align-items:center}
+    input[type=range]{-webkit-appearance:none;height:4px;background:#333;border-radius:4px;border:none;padding:0}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#7c6fff;cursor:pointer}
+    .audio-player{width:100%;margin-top:12px;border-radius:8px}
+    .curl-box{background:#111;border-radius:8px;padding:14px;font-family:monospace;font-size:.78rem;color:#7c6fff;word-break:break-all;line-height:1.6;white-space:pre-wrap}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .tag{background:rgba(124,111,255,.15);color:#a78bfa;border-radius:20px;padding:3px 10px;font-size:.75rem;border:1px solid rgba(124,111,255,.3)}
+    .btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:220px;overflow-y:auto}
+    .voice-item{background:#1e1e3a;border-radius:8px;padding:10px;cursor:pointer;border:1px solid #333;font-size:.82rem;transition:.15s}
+    .voice-item:hover,.voice-item.active{border-color:#7c6fff;background:rgba(124,111,255,.1)}
+    .voice-name{font-weight:600;color:#e0e0ff}
+    .voice-meta{color:#888;font-size:.75rem;margin-top:2px}
+    @media(max-width:600px){.row,.range-row,.voice-grid{grid-template-columns:1fr}}
+    textarea{resize:vertical;min-height:100px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>&#127908; Edge TTS Tester</h1>
+  <p class="subtitle">Text-to-Speech API with English &amp; Bengali support</p>
+
+  <!-- API Key Card -->
+  <div class="card">
+    <div class="card-title">&#128274; API Key <span class="status disconnected" id="statusBadge">&#9679; Not Connected</span></div>
+    <div class="row">
+      <div>
+        <label>Backend URL</label>
+        <input id="backendUrl" type="text" value="http://localhost:8000" placeholder="https://your-api.example.com"/>
+      </div>
+      <div>
+        <label>API Secret Key</label>
+        <input id="apiKey" type="password" placeholder="Enter your X-API-Key"/>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="testConnection()">Test Connection</button>
+    </div>
+  </div>
+
+  <!-- Voice Selection -->
+  <div class="card">
+    <div class="card-title">&#127908; Text to Speech</div>
+    <div style="font-size:.85rem;color:#aaa;margin-bottom:8px">VOICE SELECTION</div>
+    <div class="row">
+      <div>
+        <label>Search Voices</label>
+        <input id="voiceSearch" type="text" placeholder="en-US, Bengali, Jenny..." oninput="filterVoices()"/>
+      </div>
+      <div>
+        <label>Selected Voice</label>
+        <input id="selectedVoice" type="text" value="en-US-JennyNeural" readonly/>
+      </div>
+    </div>
+    <div class="voice-grid" id="voiceGrid" style="margin-top:12px">
+      <div class="voice-item active"><div class="voice-name">en-US-JennyNeural</div><div class="voice-meta">English (US) &bull; Female</div></div>
+      <div class="voice-item"><div class="voice-name">en-US-GuyNeural</div><div class="voice-meta">English (US) &bull; Male</div></div>
+      <div class="voice-item"><div class="voice-name">bn-BD-NabanitaNeural</div><div class="voice-meta">Bengali (BD) &bull; Female</div></div>
+      <div class="voice-item"><div class="voice-name">bn-BD-PradeepNeural</div><div class="voice-meta">Bengali (BD) &bull; Male</div></div>
+      <div class="voice-item"><div class="voice-name">en-GB-SoniaNeural</div><div class="voice-meta">English (GB) &bull; Female</div></div>
+      <div class="voice-item"><div class="voice-name">en-AU-NatashaNeural</div><div class="voice-meta">English (AU) &bull; Female</div></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn-secondary" onclick="loadVoices()">&#8635; Load Voices from API</button>
+    </div>
+
+    <!-- Text input -->
+    <label>Text to Speak</label>
+    <textarea id="ttsText" placeholder="Type English or Bengali text here...&#10;&#10;Example: Hello! This is Edge TTS. &#2486;&#2499;&#2482;&#2507;! &#2472;&#2478;&#2488;&#2509;&#2453;&#2494;&#2480;।">Hello! This is a test of the Edge TTS API. It supports English and Bengali voices.</textarea>
+
+    <!-- Controls -->
+    <div class="range-row" style="margin-top:14px">
+      <div><div class="range-label"><label style="margin:0">Speed</label><span id="rateVal" style="font-size:.8rem;color:#a78bfa">0%</span></div><input type="range" min="-50" max="100" value="0" oninput="document.getElementById('rateVal').textContent=this.value+'%'"/></div>
+      <div><div class="range-label"><label style="margin:0">Pitch</label><span id="pitchVal" style="font-size:.8rem;color:#a78bfa">0Hz</span></div><input type="range" min="-50" max="50" value="0" oninput="document.getElementById('pitchVal').textContent=this.value+'Hz'"/></div>
+      <div><div class="range-label"><label style="margin:0">Volume</label><span id="volVal" style="font-size:.8rem;color:#a78bfa">0%</span></div><input type="range" min="-50" max="50" value="0" oninput="document.getElementById('volVal').textContent=this.value+'%'"/></div>
+    </div>
+
+    <!-- Emotion -->
+    <label>Emotion / Style</label>
+    <select id="styleSelect">
+      <option value="">None (default)</option>
+      <option value="cheerful">Cheerful</option>
+      <option value="sad">Sad</option>
+      <option value="angry">Angry</option>
+      <option value="excited">Excited</option>
+      <option value="friendly">Friendly</option>
+      <option value="whispering">Whispering</option>
+      <option value="shouting">Shouting</option>
+      <option value="hopeful">Hopeful</option>
+      <option value="empathetic">Empathetic</option>
+      <option value="newscast">Newscast</option>
+      <option value="customerservice">Customer Service</option>
+    </select>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateTTS()">&#9654; Generate Speech</button>
+      <button class="btn-secondary" id="downloadBtn" style="display:none">&#11015; Download MP3</button>
+    </div>
+    <audio id="audioPlayer" class="audio-player" controls style="display:none"></audio>
+  </div>
+
+  <!-- cURL Example -->
+  <div class="card">
+    <div class="card-title">&#128187; cURL Example</div>
+    <div class="curl-box">curl -X POST https://your-api.example.com/tts \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: your-secret-key" \
+  -d '{"text": "Hello world!", "voice": "en-US-JennyNeural"}' \
+  --output speech.mp3</div>
+    <div class="tags">
+      <span class="tag">FastAPI</span>
+      <span class="tag">edge-tts</span>
+      <span class="tag">Docker</span>
+      <span class="tag">REST API</span>
+      <span class="tag">Bengali</span>
+      <span class="tag">SSML</span>
+      <span class="tag">Traefik</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function testConnection() {
+  const url = $('backendUrl').value.trim();
+  const key = $('apiKey').value.trim();
+  if (!url || !key) return alert('Enter Backend URL and API Key first');
+  try {
+    const r = await fetch(`${url}/voices?q=en-US`, {headers: {'X-API-Key': key}});
+    if (r.ok) {
+      $('statusBadge').textContent = '● Connected';
+      $('statusBadge').className = 'status connected';
+      const voices = await r.json();
+      renderVoices(voices);
+    } else {
+      $('statusBadge').textContent = '● Invalid API key';
+      $('statusBadge').className = 'status disconnected';
+    }
+  } catch(e) {
+    $('statusBadge').textContent = '● Connection failed';
+    $('statusBadge').className = 'status disconnected';
+  }
+}
+
+async function loadVoices() {
+  const url = $('backendUrl').value.trim();
+  const key = $('apiKey').value.trim();
+  if (!url || !key) return alert('Enter Backend URL and API Key first');
+  const r = await fetch(`${url}/voices`, {headers: {'X-API-Key': key}});
+  if (r.ok) renderVoices(await r.json());
+}
+
+let allVoices = [];
+function renderVoices(voices) {
+  allVoices = voices;
+  filterVoices();
+}
+function filterVoices() {
+  const q = $('voiceSearch').value.toLowerCase();
+  const filtered = allVoices.length
+    ? allVoices.filter(v => !q || v.ShortName.toLowerCase().includes(q) || (v.Locale||'').toLowerCase().includes(q))
+    : [];
+  const grid = $('voiceGrid');
+  if (!filtered.length) return;
+  grid.innerHTML = filtered.slice(0,20).map(v =>
+    `<div class="voice-item" onclick="selectVoice('${v.ShortName}')">
+      <div class="voice-name">${v.ShortName}</div>
+      <div class="voice-meta">${v.Locale} &bull; ${v.Gender}</div>
+    </div>`).join('');
+}
+function selectVoice(name) {
+  $('selectedVoice').value = name;
+  document.querySelectorAll('.voice-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+async function generateTTS() {
+  const url = $('backendUrl').value.trim();
+  const key = $('apiKey').value.trim();
+  const text = $('ttsText').value.trim();
+  const voice = $('selectedVoice').value;
+  if (!url || !key) return alert('Connect to API first');
+  if (!text) return alert('Enter text to speak');
+  try {
+    const r = await fetch(`${url}/tts`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-API-Key': key},
+      body: JSON.stringify({text, voice, style: $('styleSelect').value || undefined})
+    });
+    if (!r.ok) return alert('TTS failed: ' + await r.text());
+    const blob = await r.blob();
+    const audioUrl = URL.createObjectURL(blob);
+    const player = $('audioPlayer');
+    player.src = audioUrl;
+    player.style.display = 'block';
+    player.play();
+    const btn = $('downloadBtn');
+    btn.style.display = 'inline-block';
+    btn.onclick = () => { const a = document.createElement('a'); a.href = audioUrl; a.download = 'speech.mp3'; a.click(); };
+  } catch(e) { alert('Error: ' + e.message); }
+}
+</script>
+</body>
+</html>

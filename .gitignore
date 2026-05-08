@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & output
+logs/
+*.log
+*.mp3
+
+# Docker
+docker-compose.override.yml
+
+# SSL / TLS
+*.pem
+*.key
+*.crt
+
+# IDE / tools
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

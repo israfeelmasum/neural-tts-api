@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="500" fill="url(#bg)"/>
+
+  <!-- cURL card -->
+  <rect x="370" y="30" width="540" height="200" rx="16" fill="rgba(15,15,30,0.85)"/>
+  <text x="400" y="66" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" fill="white">💻 cURL Example</text>
+
+  <rect x="390" y="78" width="500" height="110" rx="8" fill="#111"/>
+  <text x="406" y="100" font-family="Consolas,monospace" font-size="12" fill="#7c6fff">curl -X POST https://your-api.example.com/tts \</text>
+  <text x="406" y="118" font-family="Consolas,monospace" font-size="12" fill="#7c6fff">  -H "Content-Type: application/json" \</text>
+  <text x="406" y="136" font-family="Consolas,monospace" font-size="12" fill="#7c6fff">  -H "X-API-Key: your-secret-key" \</text>
+  <text x="406" y="154" font-family="Consolas,monospace" font-size="12" fill="#7c6fff">  -d '{"text": "Hello world!", "voice": "en-US-JennyNeural"}' \</text>
+  <text x="406" y="172" font-family="Consolas,monospace" font-size="12" fill="#7c6fff">  --output speech.mp3</text>
+
+  <!-- Tags -->
+  <rect x="390" y="198" width="70" height="24" rx="12" fill="rgba(124,111,255,0.15)" stroke="rgba(124,111,255,0.3)" stroke-width="1"/>
+  <text x="413" y="215" font-family="Segoe UI, sans-serif" font-size="12" fill="#a78bfa">FastAPI</text>
+  <rect x="470" y="198" width="74" height="24" rx="12" fill="rgba(124,111,255,0.15)" stroke="rgba(124,111,255,0.3)" stroke-width="1"/>
+  <text x="490" y="215" font-family="Segoe UI, sans-serif" font-size="12" fill="#a78bfa">edge-tts</text>
+  <rect x="554" y="198" width="62" height="24" rx="12" fill="rgba(124,111,255,0.15)" stroke="rgba(124,111,255,0.3)" stroke-width="1"/>
+  <text x="572" y="215" font-family="Segoe UI, sans-serif" font-size="12" fill="#a78bfa">Docker</text>
+  <rect x="626" y="198" width="66" height="24" rx="12" fill="rgba(124,111,255,0.15)" stroke="rgba(124,111,255,0.3)" stroke-width="1"/>
+  <text x="641" y="215" font-family="Segoe UI, sans-serif" font-size="12" fill="#a78bfa">Bengali</text>
+  <rect x="702" y="198" width="48" height="24" rx="12" fill="rgba(124,111,255,0.15)" stroke="rgba(124,111,255,0.3)" stroke-width="1"/>
+  <text x="717" y="215" font-family="Segoe UI, sans-serif" font-size="12" fill="#a78bfa">SSML</text>
+
+  <!-- Sliders card -->
+  <rect x="370" y="248" width="540" height="220" rx="16" fill="rgba(15,15,30,0.85)"/>
+  <text x="400" y="284" font-family="Segoe UI, sans-serif" font-size="14" fill="#aaa">Speed</text>
+  <rect x="400" y="294" width="460" height="4" rx="2" fill="#333"/>
+  <circle cx="630" cy="296" r="8" fill="#7c6fff"/>
+
+  <text x="400" y="328" font-family="Segoe UI, sans-serif" font-size="14" fill="#aaa">Pitch</text>
+  <rect x="400" y="338" width="460" height="4" rx="2" fill="#333"/>
+  <circle cx="630" cy="340" r="8" fill="#7c6fff"/>
+
+  <text x="400" y="372" font-family="Segoe UI, sans-serif" font-size="14" fill="#aaa">Volume</text>
+  <rect x="400" y="382" width="460" height="4" rx="2" fill="#333"/>
+  <circle cx="630" cy="384" r="8" fill="#7c6fff"/>
+
+  <text x="400" y="418" font-family="Segoe UI, sans-serif" font-size="14" fill="#aaa">Emotion / Style</text>
+  <rect x="400" y="428" width="460" height="28" rx="8" fill="#1e1e3a" stroke="#333" stroke-width="1"/>
+  <text x="416" y="447" font-family="Segoe UI, sans-serif" font-size="13" fill="#aaa">Cheerful ▾</text>
+</svg>
